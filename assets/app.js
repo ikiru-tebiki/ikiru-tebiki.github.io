@@ -15,8 +15,7 @@
   var NAV = [
     { id: "home", href: "/", label: "トップ" },
     { id: "help", href: "/help.html", label: "今すぐつらい人へ", urgent: true },
-    { id: "kokoro", href: "/kokoro-karada.html", label: "心と体の不調" },
-    { id: "ningen", href: "/ningen-kankei.html", label: "人間関係・孤独・コンプレックス" },
+    { id: "nayami", href: "/nayami.html", label: "悩みの一覧" },
     { id: "about", href: "/about.html", label: "このサイトについて" }
   ];
 
@@ -112,8 +111,11 @@
   function articlesSorted() {
     return (D.articles || []).slice();
   }
+  function categoryOf(id) {
+    return (D.categories || []).filter(function (c) { return c.id === id; })[0] || {};
+  }
   function articleCard(a) {
-    var cat = (D.categories || {})[a.category] || {};
+    var cat = categoryOf(a.category);
     return '<li class="card article-card">' +
       '<p class="card-meta"><span class="badge">' + esc(cat.label || "") + "</span></p>" +
       '<h3 class="card-title"><a href="' + esc(a.url) + '">' + esc(a.title) + "</a></h3>" +
@@ -194,6 +196,35 @@
     update();
   }
 
+  // ---------- 分野（トップページの入口と「悩みの一覧」） ----------
+  function renderFieldGrid(el) {
+    if (!el) return;
+    var all = articlesSorted();
+    el.innerHTML = '<ul class="field-grid">' + (D.categories || []).map(function (c) {
+      var n = all.filter(function (a) { return a.category === c.id; }).length;
+      return '<li><a href="/nayami.html#' + esc(c.id) + '"><span class="field-name">' + esc(c.label) + "</span>" +
+        esc(c.note || "") + '<span class="field-count">' + (n ? "ページ " + n + "件" : "準備中") + "</span></a></li>";
+    }).join("") + "</ul>";
+  }
+  function renderNayami(el) {
+    if (!el) return;
+    var all = articlesSorted();
+    var cats = D.categories || [];
+    var toc = '<nav aria-label="分野の目次"><ul class="toc">' + cats.map(function (c) {
+      return '<li><a href="#' + esc(c.id) + '">' + esc(c.label) + "</a></li>";
+    }).join("") + "</ul></nav>";
+    el.innerHTML = toc + cats.map(function (c) {
+      var list = all.filter(function (a) { return a.category === c.id; });
+      var planned = c.planned || [];
+      return '<section class="nayami-cat" aria-labelledby="cat-' + esc(c.id) + '">' +
+        '<h2 id="' + esc(c.id) + '"><span id="cat-' + esc(c.id) + '">' + esc(c.label) + "</span></h2>" +
+        (list.length ? '<ul class="card-list">' + list.map(articleCard).join("") + "</ul>" : "") +
+        (planned.length ? '<div class="planned"><p class="planned-title">準備中のテーマ</p><ul>' +
+          planned.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>" : "") +
+        "</section>";
+    }).join("");
+  }
+
   // ---------- 相談窓口 ----------
   function soudanCard(s) {
     var tels = (s.tels || []).map(function (t) { return "<li>" + telLink(t.number, t.label) + "</li>"; }).join("");
@@ -229,8 +260,7 @@
   // ---------- 実行 ----------
   renderLayout();
   if (page === "home") renderFinder();
-  if (page === "kokoro" || page === "ningen") {
-    renderArticleList($("article-list"), articlesSorted().filter(function (a) { return a.category === page; }));
-  }
+  if (page === "home") renderFieldGrid($("field-grid"));
+  if (page === "nayami") renderNayami($("nayami-list"));
   if (page === "help") renderSoudan();
 })();

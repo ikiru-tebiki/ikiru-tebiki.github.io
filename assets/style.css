@@ -260,6 +260,23 @@ li::marker { color: var(--primary); }
 .finder-none { background: var(--sky-50); border-radius: var(--radius); padding: 16px 20px; }
 .finder-none p:last-child { margin-bottom: 0; }
 
+/* 分野の入口（トップ）と「悩みの一覧」 */
+.field-count { display: block; margin-top: 6px; font-size: 0.82rem; color: var(--primary-dark); font-weight: 700; }
+.toc { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+.toc li { margin: 0; }
+.toc a {
+  display: inline-block; padding: 6px 14px; border-radius: 999px; text-decoration: none;
+  background: #fff; border: 1px solid var(--sky-300); color: var(--primary-dark); font-size: 0.92rem; line-height: 1.6;
+}
+.toc a:hover { background: var(--sky-50); }
+.nayami-cat { scroll-margin-top: 12px; }
+.nayami-cat h2 { scroll-margin-top: 12px; }
+.planned {
+  margin-top: 14px; padding: 12px 18px; border: 1px dashed var(--sky-300); border-radius: var(--radius); background: #fbfdff;
+}
+.planned-title { margin: 0 0 4px; font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+.planned ul { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
 /* ---------- フッター ---------- */
 .site-footer { background: var(--navy); color: #e8f1f7; padding: 34px 0 40px; font-size: 0.94rem; }
 .site-footer a { color: #bfe0f5; }

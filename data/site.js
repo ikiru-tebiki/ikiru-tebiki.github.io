@@ -9,6 +9,6 @@ window.SITE_DATA = window.SITE_DATA || {};
 
 window.SITE_DATA.site = {
   name: "生きる悩みの手引き",
-  tagline: "心と体の不調、人間関係の悩みに、知識と頼れる窓口を",
+  tagline: "生きる悩みに、知識と頼れる窓口を",
   url: "https://ikiru-tebiki.github.io/"
 };

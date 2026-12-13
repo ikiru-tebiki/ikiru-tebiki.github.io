@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAVY, CREAM, WHITE = (31, 95, 143), (255, 255, 255), (255, 255, 255)
-TEXT = ["心と体の不調、人間関係の悩みに、", "知識と頼れる窓口を。"]
+TEXT = ["生きる悩みに、", "知識と頼れる窓口を。"]
 SUB = "悩みをやわらげる知識・今日からできること・相談窓口と制度"
 FONTS = [
     r"C:\Windows\Fonts\YuGothB.ttc", r"C:\Windows\Fonts\meiryob.ttc", r"C:\Windows\Fonts\meiryo.ttc",
