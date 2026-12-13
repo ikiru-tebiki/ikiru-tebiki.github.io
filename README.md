@@ -18,11 +18,11 @@
 | `ijime.html` `kodoku.html` | 悩みのページ（人間関係・孤独） | 同上 |
 | `yoshi.html` | 悩みのページ（コンプレックス・自己評価） | 同上 |
 | `sei.html` | 悩みのページ（恋愛・結婚・性） | 同上 |
-| `shitsugyo.html` | 悩みのページ（仕事） | 同上 |
-| `seikatsu.html` `shakkin.html` | 悩みのページ（お金・暮らし） | 同上 |
+| `shitsugyo.html` `shigototsurai.html` `hikikomori.html` | 悩みのページ（仕事） | 同上 |
+| `seikatsu.html` `shakkin.html` `sumai.html` | 悩みのページ（お金・暮らし） | 同上 |
 | `kaigo.html` `kosodate.html` | 悩みのページ（家族・ケア） | 同上 |
 | `futoko.html` | 悩みのページ（学業・将来） | 同上 |
-| `dv.html` | 悩みのページ（被害・トラブル） | 同上 |
+| `dv.html` `sagi.html` | 悩みのページ（被害・トラブル） | 同上 |
 | `ijin.html` | 先人に学ぶ「苦しみに向き合った人たち」 | HTMLを直接編集 |
 | `shisou.html` | 先人に学ぶ「先人の思想：苦しみとどう向き合ったか」 | HTMLを直接編集 |
 | `hon.html` | 先人に学ぶ「つらいときに読みたい本」 | HTMLを直接編集。値段は載せない |
