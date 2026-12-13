@@ -3,8 +3,8 @@
  * 文字はOSのフォントだけを使います（外部のフォントは読み込みません）。
  *
  * 配色：澄んだ空色を基調に、落ち着いた紺で文字と見出しを引き締めています。
- * 「今すぐつらい人へ」だけは、ほかと見分けられるように温かいれんが色にしています。
- * 文字と背景のコントラスト比は、すべて 6:1 以上です（基準は 4.5:1）。
+ * 「今すぐつらい人へ」だけは、ほかと見分けられるように、落ち着いた緑にしています（赤は使いません）。
+ * 文字と背景のコントラスト比は、すべて 5.9:1 以上です（基準は 4.5:1）。
  */
 :root {
   --text: #1d2b36;          /* 本文（白地で 14.5:1） */
@@ -18,10 +18,10 @@
   --primary: #1f5f8f;       /* リンク・見出しのしるし（白地で 6.8:1） */
   --primary-dark: #17496f;
   --navy: #17344a;          /* フッター */
-  --urgent-bg: #fff3ec;     /* 「今すぐつらい人へ」 */
-  --urgent-line: #e7a27f;
-  --urgent: #9a3a12;        /* 文字・ボタン（淡い地で 6.5:1、白文字で 7.0:1） */
-  --urgent-dark: #7a2c0c;
+  --urgent-bg: #edf8f2;     /* 「今すぐつらい人へ」 */
+  --urgent-line: #86c9a6;
+  --urgent: #1d6b4a;        /* 文字・ボタン（淡い地で 5.9:1、白地で 6.5:1、白文字で 6.5:1） */
+  --urgent-dark: #155238;
   --focus: #0b3a5c;
   --radius: 14px;
   --shadow: 0 1px 2px rgba(23, 52, 74, 0.06), 0 4px 14px rgba(23, 52, 74, 0.06);
@@ -89,7 +89,7 @@ main:focus { outline: none; }
   white-space: nowrap; line-height: 1.5;
 }
 .header-help::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--urgent); }
-.header-help:hover { color: var(--urgent-dark); background: #ffe8dc; border-color: var(--urgent); }
+.header-help:hover { color: var(--urgent-dark); background: #dcf1e5; border-color: var(--urgent); }
 
 .site-nav { background: #fff; }
 .nav { list-style: none; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 6px; padding-top: 0; padding-bottom: 12px; }
@@ -185,7 +185,7 @@ li::marker { color: var(--primary); }
 .urgent-button {
   display: inline-block; margin-top: 4px; padding: 11px 24px; border-radius: 999px;
   background: var(--urgent); color: #fff; font-weight: 700; text-decoration: none; line-height: 1.6;
-  box-shadow: 0 2px 6px rgba(154, 58, 18, 0.25);
+  box-shadow: 0 2px 6px rgba(29, 107, 74, 0.25);
 }
 .urgent-button:hover { background: var(--urgent-dark); color: #fff; }
 

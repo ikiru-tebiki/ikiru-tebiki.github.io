@@ -1,7 +1,7 @@
 # ファビコン（favicon.ico・apple-touch-icon.png）と、SNSで共有したときの画像（assets/og.png、1200×630）を作り直します。
 #   pip install pillow
 #   python3 tools/build_images.py
-# 共有画像の文字は、サイト名が仮のあいだも使えるように、サイト名ではなく短い説明（下の TEXT）にしています。
+# 共有画像の文字は、サイト名を変えても作り直さずに済むように、サイト名ではなく短い説明（下の TEXT）にしています。
 # 日本語のフォントは、OSに入っているものを下の FONTS の順に探して使います（画像の中に描くだけで、サイトでは読み込みません）。
 import os
 from PIL import Image, ImageDraw, ImageFont
