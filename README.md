@@ -1,7 +1,7 @@
 # 生きる悩みの手引き
 
 生きることがつらい人に向けて、悩みをやわらげる知識、今日からできること、頼れる窓口や制度をまとめた日本語の情報サイトです。
-中心にしている分野は「心と体の不調」と「人間関係・孤独・コンプレックス」の2つです。
+悩みを「心と体の不調」「人間関係・孤独」「お金・暮らし」など10の分野に分けて、1つの悩みにつき1ページでまとめています。苦しみに向き合った先人や本を紹介する「先人に学ぶ」のページもあります。
 
 公開URL（GitHub Pages）: https://ikiru-tebiki.github.io/
 
@@ -11,12 +11,18 @@
 
 | ファイル | 内容 | 作り方 |
 | --- | --- | --- |
-| `index.html` | トップ（「今すぐつらい人へ」への入口、サイトの目的、自分の悩みを探す、2つの分野への入口） | 「自分の悩みを探す」は `data/articles.js` から表示。ほかはHTMLを直接編集 |
+| `index.html` | トップ（「今すぐつらい人へ」への入口、サイトの目的、自分の悩みを探す、分野への入口、先人に学ぶへの入口） | 「自分の悩みを探す」は `data/articles.js` から表示。ほかはHTMLを直接編集 |
 | `help.html` | 今すぐつらい人へ（命に関わる緊急時の連絡先と、電話・SNS・チャットの相談窓口の一覧） | `data/soudan.js` から表示。「いま休止している窓口」はHTMLを直接編集 |
-| `kokoro-karada.html` | 心と体の不調（この分野のページの一覧） | `data/articles.js` から表示 |
-| `ningen-kankei.html` | 人間関係・孤独・コンプレックス（この分野のページの一覧） | `data/articles.js` から表示 |
-| `ochikomi.html` | 悩みのページ「気分の落ち込みが続く」 | 悩みのページの型に沿ってHTMLで書く |
-| `yoshi.html` | 悩みのページ「容姿のコンプレックス」 | 悩みのページの型に沿ってHTMLで書く |
+| `nayami.html` | 悩みの一覧（10の分野ごとに、悩みのページと「準備中」のテーマを並べる） | `data/articles.js` の `categories` と `articles` から表示 |
+| `ochikomi.html` `fuan.html` `fumin.html` `izon.html` `shinitai.html` | 悩みのページ（心と体の不調） | 悩みのページの型に沿ってHTMLで書く |
+| `ijime.html` `kodoku.html` | 悩みのページ（人間関係・孤独） | 同上 |
+| `yoshi.html` | 悩みのページ（コンプレックス・自己評価） | 同上 |
+| `shitsugyo.html` | 悩みのページ（仕事） | 同上 |
+| `seikatsu.html` `shakkin.html` | 悩みのページ（お金・暮らし） | 同上 |
+| `dv.html` | 悩みのページ（被害・トラブル） | 同上 |
+| `ijin.html` | 先人に学ぶ「苦しみに向き合った人たち」 | HTMLを直接編集 |
+| `shisou.html` | 先人に学ぶ「先人の思想：苦しみとどう向き合ったか」 | HTMLを直接編集 |
+| `hon.html` | 先人に学ぶ「つらいときに読みたい本」 | HTMLを直接編集。値段は載せない |
 | `about.html` | このサイトについて（誰が何のために作ったか、医療や専門家の相談の代わりではないこと、出典の方針、プライバシー） | HTMLを直接編集 |
 | `404.html` | 存在しないURLを開いたときのページ | HTMLを直接編集 |
 
@@ -53,7 +59,7 @@ GitHub 上でファイルを開き、鉛筆アイコン（Edit）から直接編
 ### 悩みのページを追加する
 
 1. 既存のページ（例：`ochikomi.html`）をコピーして、新しいファイル名（英小文字とハイフン）で保存します。
-2. `<body data-page="分野" data-article="ページのID">` を書き換えます。分野は `kokoro`（心と体の不調）か `ningen`（人間関係・孤独・コンプレックス）。
+2. `<body data-page="nayami" data-article="ページのID">` の `data-article` を書き換えます。ページ上の分野名（`page-kicker`）は `/nayami.html#分野のID` にリンクします。分野のIDは `data/articles.js` の `categories` にあります（`kokoro`・`ningen`・`jiko`・`renai`・`shigoto`・`kurashi`・`kazoku`・`gakugyo`・`ikikata`・`higai`）。
 3. `<head>` の `title`・`description`・`canonical`・`og:` の題名とURLを書き換えます。
 4. 本文は次の順番で書きます。
    1. よくある悩み（読む人が「自分のことだ」と思える書き出し）
@@ -61,7 +67,7 @@ GitHub 上でファイルを開き、鉛筆アイコン（Edit）から直接編
    3. 今日からできること
    4. 頼れる窓口や制度
    最後に「出典」の一覧（`<ol class="sources">`）を置きます。
-5. `data/articles.js` に1件を足します（`id` は `data-article` と同じにする）。`keywords` には、読む人が「自分の悩みを探す」に打ちそうな言葉を短く書きます（例：`"眠れ"`）。漢字とひらがなの両方を入れておくと見つかりやすくなります。ページに日付は出しません。
+5. `data/articles.js` の `articles` に1件を足します（`id` は `data-article` と同じにし、`category` に分野のIDを書く）。そのテーマが `categories` の `planned`（準備中のテーマ）にあれば、そこから消します。`keywords` には、読む人が「自分の悩みを探す」に打ちそうな言葉を短く書きます（例：`"眠れ"`）。漢字とひらがなの両方を入れておくと見つかりやすくなります。ページに日付は出しません。
 6. `python3 tools/build_sitemap.py` を実行して `sitemap.xml` を作り直します。
 
 ### 悩みのページの書き方のルール

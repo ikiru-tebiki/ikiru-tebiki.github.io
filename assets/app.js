@@ -16,6 +16,7 @@
     { id: "home", href: "/", label: "トップ" },
     { id: "help", href: "/help.html", label: "今すぐつらい人へ", urgent: true },
     { id: "nayami", href: "/nayami.html", label: "悩みの一覧" },
+    { id: "senjin", href: "/ijin.html", label: "先人に学ぶ" },
     { id: "about", href: "/about.html", label: "このサイトについて" }
   ];
 

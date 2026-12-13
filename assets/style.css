@@ -277,6 +277,20 @@ li::marker { color: var(--primary); }
 .planned-title { margin: 0 0 4px; font-size: 0.9rem; font-weight: 700; color: var(--muted); }
 .planned ul { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
+/* 先人に学ぶ（人物・思想・本） */
+.subnav ul { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.subnav li { margin: 0; }
+.subnav a {
+  display: inline-block; padding: 6px 14px; border-radius: 999px; text-decoration: none; line-height: 1.6;
+  background: #fff; border: 1px solid var(--sky-300); color: var(--primary-dark); font-size: 0.92rem;
+}
+.subnav a[aria-current="page"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.person, .book { margin-top: 28px; padding-top: 4px; }
+.person h2, .book h2 { scroll-margin-top: 12px; }
+.person-meta, .book-meta { margin-top: -4px; color: var(--muted); font-size: 0.92rem; }
+.person-more, .book-link { font-size: 0.95rem; }
+.link-list li { margin: 4px 0; }
+
 /* ---------- フッター ---------- */
 .site-footer { background: var(--navy); color: #e8f1f7; padding: 34px 0 40px; font-size: 0.94rem; }
 .site-footer a { color: #bfe0f5; }
