@@ -4,8 +4,8 @@
 # - 外部のフォント・スクリプト・スタイルシート・解析・iframe・フォームを読み込んでいないか
 # - 全ページが app.js を読み込んでいるか（ヘッダー・フッター〔注意書きと「今すぐつらい人へ」への入口〕は app.js が差し込みます）
 # - app.js のフッターに、注意書きと /help.html への入口があるか
-# - 記事ページ（data-article のあるページ）に、日付の欄と「出典」の一覧があり、本文の ※番号 がすべて出典の一覧にあるか
-# - data/articles.js の記事が実在するか
+# - 悩みごとのページ（data-article のあるページ）に「出典」の一覧があり、本文の ※番号 がすべて出典の一覧にあるか
+# - data/articles.js に書いたページが実在するか
 # 問題があれば一覧を表示して終了コード1で終わります。
 import glob, os, re, sys
 
@@ -39,10 +39,8 @@ for f in pages:
             versions.add(v.group(1))
     if 'http-equiv="Content-Security-Policy"' not in t:
         problems.append("%s: Content-Security-Policy がない" % name)
-    # 記事ページ
+    # 悩みごとのページ
     if "data-article=" in t:
-        if 'id="article-dates"' not in t:
-            problems.append("%s: 公開日・最終確認日の欄がない" % name)
         if 'class="sources"' not in t:
             problems.append("%s: 出典の一覧がない" % name)
         refs = set(re.findall(r'href="#(ref-\d+)"', t))
@@ -66,7 +64,7 @@ for js in glob.glob(os.path.join(ROOT, "assets", "*.js")) + glob.glob(os.path.jo
 arts = open(os.path.join(ROOT, "data", "articles.js"), encoding="utf-8").read()
 for u in re.findall(r'url:\s*"/([^"]+)"', arts):
     if not os.path.exists(os.path.join(ROOT, u)):
-        problems.append("data/articles.js: 記事のファイル %s がない" % u)
+        problems.append("data/articles.js: ページのファイル %s がない" % u)
 
 print("確かめたページ:", len(pages), " ?v=:", ", ".join(sorted(versions)))
 if problems:

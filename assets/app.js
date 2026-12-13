@@ -1,6 +1,6 @@
 /*
  * 共通レイアウト（ヘッダー・メニュー・フッター）と、一覧の表示処理。
- * サイト名は data/site.js、記事は data/articles.js、窓口は data/soudan.js にあるので、
+ * サイト名は data/site.js、悩みごとのページの一覧は data/articles.js、窓口は data/soudan.js にあるので、
  * ふだんの更新でこのファイルを触る必要はありません。
  * メニューの項目を変えるときは、下の NAV だけを書き換えてください。
  */
@@ -108,17 +108,14 @@
     });
   }
 
-  // ---------- 記事 ----------
+  // ---------- 悩みごとのページの一覧（data/articles.js に書いた順に並べる） ----------
   function articlesSorted() {
-    return (D.articles || []).slice().sort(function (a, b) {
-      return String(b.published).localeCompare(String(a.published));
-    });
+    return (D.articles || []).slice();
   }
   function articleCard(a) {
     var cat = (D.categories || {})[a.category] || {};
     return '<li class="card article-card">' +
-      '<p class="card-meta"><span class="badge">' + esc(cat.label || "") + "</span>" +
-        "公開 " + timeTag(a.published) + "</p>" +
+      '<p class="card-meta"><span class="badge">' + esc(cat.label || "") + "</span></p>" +
       '<h3 class="card-title"><a href="' + esc(a.url) + '">' + esc(a.title) + "</a></h3>" +
       "<p>" + esc(a.summary) + "</p></li>";
   }
@@ -126,16 +123,75 @@
     if (!el) return;
     el.innerHTML = list.length
       ? '<ul class="card-list">' + list.map(articleCard).join("") + "</ul>"
-      : '<p class="empty">この分野の記事は準備中です。</p>';
+      : '<p class="empty">この分野のページは準備中です。</p>';
   }
-  // 記事ページのいちばん上の日付（data/articles.js から）
-  function renderArticleDates() {
-    var id = document.body.getAttribute("data-article");
-    var el = $("article-dates");
-    if (!id || !el) return;
-    var a = (D.articles || []).filter(function (x) { return x.id === id; })[0];
-    if (!a) return;
-    el.innerHTML = "公開日：" + timeTag(a.published) + "　最終確認日：" + timeTag(a.checked);
+
+  // ---------- 自分の悩みを探す（トップページ） ----------
+  // 入れた言葉はこのページの中で照らし合わせるだけで、どこにも送りません。
+  function norm(s) {
+    s = String(s || "");
+    if (s.normalize) s = s.normalize("NFKC");
+    return s.toLowerCase()
+      .replace(/[\u30a1-\u30f6]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }) // カタカナ→ひらがな
+      .replace(/[\s、。，．,.!?！？「」『』（）()・…ー〜~]/g, "");
+  }
+  function matches(a, q) {
+    var tokens = String(q || "").split(/[\s、,，]+/).map(norm).filter(Boolean);
+    if (!tokens.length) return true;
+    var hay = norm([a.title, a.summary].concat(a.keywords || []).join(" "));
+    var keys = (a.keywords || []).map(norm).filter(function (k) { return k.length >= 1; });
+    return tokens.some(function (t) {
+      if (hay.indexOf(t) !== -1) return true;
+      return keys.some(function (k) { return t.indexOf(k) !== -1; });
+    });
+  }
+  function renderFinder() {
+    var box = $("finder-box"), out = $("new-articles");
+    if (!box || !out) return;
+    var all = articlesSorted();
+    var words = (D.finderWords || []).filter(function (w) { return all.some(function (a) { return matches(a, w); }); });
+    box.innerHTML =
+      '<div class="finder">' +
+        '<label for="finder-q" class="finder-label">今の気持ちや困っていること</label>' +
+        '<div class="finder-row"><input id="finder-q" class="finder-input" type="search" autocomplete="off" ' +
+          'placeholder="例：眠れない" aria-describedby="finder-status">' +
+          '<button type="button" class="finder-clear" id="finder-clear">消す</button></div>' +
+        (words.length ? '<p class="finder-hint">よくある悩みから選ぶ：</p><ul class="chips">' + words.map(function (w) {
+          return '<li><button type="button" class="chip" aria-pressed="false" data-word="' + esc(w) + '">' + esc(w) + "</button></li>";
+        }).join("") + "</ul>" : "") +
+        '<p id="finder-status" class="finder-status" role="status" aria-live="polite"></p>' +
+      "</div>";
+    var input = $("finder-q"), status = $("finder-status");
+    function update() {
+      var q = input.value;
+      var hit = all.filter(function (a) { return matches(a, q); });
+      Array.prototype.forEach.call(box.querySelectorAll(".chip"), function (b) {
+        b.setAttribute("aria-pressed", String(norm(b.getAttribute("data-word")) === norm(q)));
+      });
+      if (!norm(q)) {
+        status.textContent = "今ある悩みのページ（" + all.length + "件）";
+      } else if (hit.length) {
+        status.textContent = "近い悩みのページが " + hit.length + " 件あります。";
+      } else {
+        status.textContent = "この言葉に近いページは、まだありません。";
+      }
+      if (hit.length) {
+        renderArticleList(out, hit);
+      } else {
+        out.innerHTML = '<div class="finder-none">' +
+          "<p>ほかの言い方でも探してみてください。下の「分野から探す」から選ぶこともできます。</p>" +
+          '<p>誰かに話を聞いてほしいときは、<a href="/help.html">今すぐつらい人へ</a>のページに、電話やSNSで相談できる窓口をまとめています。</p></div>';
+      }
+    }
+    input.addEventListener("input", update);
+    $("finder-clear").addEventListener("click", function () { input.value = ""; update(); input.focus(); });
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".chip") : null;
+      if (!b) return;
+      input.value = b.getAttribute("data-word");
+      update();
+    });
+    update();
   }
 
   // ---------- 相談窓口 ----------
@@ -172,8 +228,7 @@
 
   // ---------- 実行 ----------
   renderLayout();
-  renderArticleDates();
-  if (page === "home") renderArticleList($("new-articles"), articlesSorted().slice(0, 6));
+  if (page === "home") renderFinder();
   if (page === "kokoro" || page === "ningen") {
     renderArticleList($("article-list"), articlesSorted().filter(function (a) { return a.category === page; }));
   }
