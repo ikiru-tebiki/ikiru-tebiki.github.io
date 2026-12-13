@@ -1,0 +1,220 @@
+/*
+ * サイト全体の見た目（このファイル1つにまとめています）
+ * 文字はOSのフォントだけを使います（外部のフォントは読み込みません）。
+ * 色はすべて、白い背景に対して文字のコントラスト比 4.5:1 以上になるように選んでいます。
+ */
+:root {
+  --text: #1f2328;        /* 本文 */
+  --muted: #4a525c;       /* 補足 */
+  --bg: #ffffff;
+  --bg-soft: #f3f6f9;     /* 区切りの背景 */
+  --line: #cfd8e1;
+  --primary: #1b4f8a;     /* リンク・見出しの線 */
+  --primary-dark: #123a66;
+  --urgent-bg: #fff6e8;   /* 「今すぐつらい人へ」 */
+  --urgent-line: #b45309;
+  --urgent-text: #7a3606;
+  --focus: #f2b200;
+  --radius: 10px;
+  --wrap: 960px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", YuGothic, Meiryo, "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+  font-size: 1.0625rem;   /* 17px */
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+
+a { color: var(--primary); text-decoration: underline; text-underline-offset: 0.2em; }
+a:hover { color: var(--primary-dark); text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, main:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+main:focus { outline: none; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 10;
+  background: var(--primary-dark); color: #fff; padding: 8px 14px; border-radius: 6px;
+}
+.skip-link:focus { top: 12px; color: #fff; }
+
+/* ---------- ヘッダー ---------- */
+.site-header { border-bottom: 1px solid var(--line); background: #fff; }
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-top: 14px; padding-bottom: 10px; flex-wrap: wrap;
+}
+.brand { text-decoration: none; color: var(--text); display: flex; flex-direction: column; }
+.brand:hover { color: var(--text); }
+.brand-name { font-size: 1.3rem; font-weight: 700; line-height: 1.4; }
+.brand-tag { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+.header-help {
+  display: inline-block; font-weight: 700; text-decoration: none;
+  color: var(--urgent-text); background: var(--urgent-bg);
+  border: 2px solid var(--urgent-line); border-radius: 999px; padding: 6px 16px;
+  white-space: nowrap;
+}
+.header-help:hover { color: var(--urgent-text); background: #ffedd2; }
+
+.site-nav { background: var(--bg-soft); border-top: 1px solid var(--line); }
+.nav { list-style: none; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0 4px; padding-top: 4px; padding-bottom: 4px; }
+.nav a {
+  display: block; padding: 8px 10px; text-decoration: none; color: var(--text);
+  border-bottom: 3px solid transparent; font-size: 0.95rem;
+}
+.nav a:hover { color: var(--primary); }
+.nav a[aria-current="page"] { border-bottom-color: var(--primary); font-weight: 700; }
+.nav a.nav-urgent { color: var(--urgent-text); font-weight: 700; }
+
+/* ---------- 本文 ---------- */
+main { display: block; padding-top: 28px; padding-bottom: 48px; }
+.page-head { margin-bottom: 24px; }
+.page-kicker { margin: 0; color: var(--muted); font-size: 0.9rem; }
+h1 { font-size: 1.75rem; line-height: 1.45; margin: 0.2em 0 0.4em; }
+h2 {
+  font-size: 1.35rem; line-height: 1.5; margin: 2.2em 0 0.8em;
+  padding-left: 12px; border-left: 5px solid var(--primary);
+}
+h3 { font-size: 1.12rem; line-height: 1.5; margin: 1.6em 0 0.5em; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0.25em 0; }
+.lead { font-size: 1.08rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.92rem; }
+
+/* 記事 */
+.article { max-width: 760px; }
+.article-dates { color: var(--muted); font-size: 0.92rem; margin: 0 0 1.2em; }
+.term { background: var(--bg-soft); border-radius: 6px; padding: 2px 8px; }
+.box {
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 20px; margin: 1.2em 0;
+}
+.box > :last-child { margin-bottom: 0; }
+.box-title { font-weight: 700; margin-bottom: 0.4em; }
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps > li {
+  position: relative; padding: 12px 16px 12px 56px; margin: 10px 0;
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.steps > li::before {
+  counter-increment: step; content: counter(step);
+  position: absolute; left: 14px; top: 12px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--primary); color: #fff; font-weight: 700; text-align: center; line-height: 30px;
+}
+.steps > li > :last-child { margin-bottom: 0; }
+.ref { font-size: 0.8em; vertical-align: super; line-height: 0; margin-left: 2px; }
+.ref a { text-decoration: none; padding: 0 2px; }
+.ref a:hover { text-decoration: underline; }
+.sources { font-size: 0.92rem; }
+.sources li { margin: 0.6em 0; }
+.sources li:target { background: #fff3c4; }
+
+/* 「今すぐつらい人へ」の入口 */
+.urgent {
+  background: var(--urgent-bg); border: 2px solid var(--urgent-line); border-radius: var(--radius);
+  padding: 18px 22px; margin: 0 0 28px;
+}
+.urgent h2 { border: 0; padding: 0; margin: 0 0 0.4em; color: var(--urgent-text); font-size: 1.3rem; }
+.urgent p:last-child { margin-bottom: 0; }
+.urgent-button {
+  display: inline-block; margin-top: 4px; padding: 10px 20px; border-radius: 999px;
+  background: var(--urgent-text); color: #fff; font-weight: 700; text-decoration: none;
+}
+.urgent-button:hover { background: #5c2804; color: #fff; }
+
+/* カード（記事一覧・窓口一覧） */
+.card-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.card {
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; background: #fff; margin: 0;
+}
+.card-title { margin: 0 0 0.4em; font-size: 1.15rem; }
+.card-meta { margin: 0 0 0.4em; color: var(--muted); font-size: 0.9rem; }
+.card p:last-child { margin-bottom: 0; }
+.badge {
+  display: inline-block; font-size: 0.82rem; padding: 0 8px; margin-right: 8px;
+  border: 1px solid var(--primary); color: var(--primary); border-radius: 999px; line-height: 1.7;
+}
+.empty { color: var(--muted); }
+
+.field-grid { list-style: none; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.field-grid a {
+  display: block; height: 100%; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius);
+  text-decoration: none; color: var(--text); background: #fff;
+}
+.field-grid a:hover { border-color: var(--primary); background: var(--bg-soft); }
+.field-name { display: block; font-size: 1.15rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+
+/* 相談窓口 */
+.soudan-card.emergency { border: 2px solid var(--urgent-line); background: var(--urgent-bg); }
+.tel-list { list-style: none; padding: 0; margin: 0 0 0.6em; }
+.tel-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 6px 0; }
+.tel {
+  display: inline-block; font-size: 1.45rem; font-weight: 700; letter-spacing: 0.04em;
+  padding: 2px 4px; min-height: 44px; line-height: 40px;
+}
+.tel-label { color: var(--muted); font-size: 0.9rem; }
+.soudan-dl { display: grid; grid-template-columns: 7em 1fr; gap: 2px 12px; margin: 0 0 0.6em; }
+.soudan-dl dt { color: var(--muted); font-size: 0.92rem; }
+.soudan-dl dd { margin: 0; }
+.notes { font-size: 0.93rem; color: var(--muted); margin-bottom: 0.6em; }
+.soudan-link { margin: 0 0 0.4em; }
+.soudan-source { font-size: 0.88rem; color: var(--muted); }
+.soudan-source summary { cursor: pointer; padding: 4px 0; }
+.soudan-source ul { margin: 0.3em 0 0; }
+
+/* ---------- フッター ---------- */
+.site-footer { background: var(--bg-soft); border-top: 1px solid var(--line); padding: 28px 0 36px; font-size: 0.95rem; }
+.footer-help {
+  background: #fff; border: 2px solid var(--urgent-line); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 18px;
+}
+.footer-help p:last-child { margin-bottom: 0; }
+.footer-nav { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.footer-nav a { display: inline-block; padding: 6px 0; }
+.footer-small { color: var(--muted); font-size: 0.85rem; margin: 0; }
+
+/* ---------- 表 ---------- */
+table { border-collapse: collapse; width: 100%; margin: 0 0 1em; font-size: 0.95rem; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--bg-soft); }
+
+/* ---------- スマートフォン ---------- */
+@media (max-width: 600px) {
+  body { font-size: 1rem; line-height: 1.85; }
+  .wrap { padding: 0 16px; }
+  h1 { font-size: 1.45rem; }
+  h2 { font-size: 1.22rem; }
+  .brand-name { font-size: 1.15rem; }
+  .header-help { padding: 6px 12px; font-size: 0.95rem; }
+  .nav { gap: 0; }
+  .nav a { padding: 8px 8px; font-size: 0.9rem; }
+  .card, .box { padding: 14px 16px; }
+  .steps > li { padding-left: 52px; }
+  .soudan-dl { grid-template-columns: 1fr; }
+  .soudan-dl dt { margin-top: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+@media print {
+  .site-header nav, .skip-link, .header-help { display: none; }
+}

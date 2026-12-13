@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ikiru-tebiki.github.io/sitemap.xml

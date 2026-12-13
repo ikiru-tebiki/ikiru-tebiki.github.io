@@ -1,0 +1,9 @@
+# GitHub Pages の設定。
+# サイトのHTMLはそのまま配信し、作業用のスクリプト・説明書は公開しません。
+exclude:
+  - README.md
+  - tools/
+  - .gitignore
+include:
+  - 404.html
+plugins: []
