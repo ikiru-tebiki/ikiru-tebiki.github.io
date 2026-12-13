@@ -59,8 +59,9 @@
     header.innerHTML =
       '<div class="wrap header-inner">' +
         '<a class="brand" href="/">' +
-          '<span class="brand-name">' + esc(SITE.name) + "</span>" +
-          '<span class="brand-tag">' + esc(SITE.tagline) + "</span>" +
+          '<img class="brand-mark" src="/favicon.svg" alt="" width="40" height="40">' +
+          '<span class="brand-text"><span class="brand-name">' + esc(SITE.name) + "</span>" +
+          '<span class="brand-tag">' + esc(SITE.tagline) + "</span></span>" +
         "</a>" +
         '<a class="header-help" href="/help.html">今すぐつらい人へ</a>' +
       "</div>" +

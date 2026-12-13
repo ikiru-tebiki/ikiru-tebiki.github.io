@@ -7,7 +7,7 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAVY, CREAM, WHITE = (27, 79, 138), (255, 246, 232), (255, 255, 255)
+NAVY, CREAM, WHITE = (31, 95, 143), (255, 255, 255), (255, 255, 255)
 TEXT = ["心と体の不調、人間関係の悩みに、", "知識と頼れる窓口を。"]
 SUB = "悩みをやわらげる知識・今日からできること・相談窓口と制度"
 FONTS = [
