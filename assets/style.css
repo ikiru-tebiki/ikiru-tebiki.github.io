@@ -291,6 +291,14 @@ li::marker { color: var(--primary); }
 .person-more, .book-link { font-size: 0.95rem; }
 .link-list li { margin: 4px 0; }
 
+/* 悩みのページ「いろいろな学問から見ると」 */
+.views-lead { color: var(--muted); }
+.view-tag {
+  display: inline-block; margin-right: 8px; padding: 1px 10px; border-radius: 999px; vertical-align: 2px;
+  font-size: 0.78rem; font-weight: 700; line-height: 1.7; letter-spacing: 0.02em;
+  background: var(--sky-50); border: 1px solid var(--sky-300); color: var(--primary-dark);
+}
+
 /* ---------- フッター ---------- */
 .site-footer { background: var(--navy); color: #e8f1f7; padding: 34px 0 40px; font-size: 0.94rem; }
 .site-footer a { color: #bfe0f5; }
