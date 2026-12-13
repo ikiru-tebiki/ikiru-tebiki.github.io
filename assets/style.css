@@ -353,3 +353,10 @@ th { background: var(--sky-50); }
   .site-header nav, .skip-link, .header-help { display: none; }
   .card { box-shadow: none; }
 }
+
+/* 悩みのページ：ページ内の目次と読書案内 */
+.page-toc { margin: 4px 0 20px; }
+.page-toc a { font-size: 0.88rem; padding: 4px 12px; }
+.reading { list-style: none; padding: 0; }
+.reading li { margin: 0 0 14px; padding: 12px 16px; border-left: 4px solid var(--sky-300); background: #fbfdff; border-radius: 0 var(--radius) var(--radius) 0; }
+.reading .book-meta { color: var(--muted); font-size: 0.9rem; }
