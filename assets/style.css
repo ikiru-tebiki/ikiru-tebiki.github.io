@@ -360,3 +360,22 @@ th { background: var(--sky-50); }
 .reading { list-style: none; padding: 0; }
 .reading li { margin: 0 0 14px; padding: 12px 16px; border-left: 4px solid var(--sky-300); background: #fbfdff; border-radius: 0 var(--radius) var(--radius) 0; }
 .reading .book-meta { color: var(--muted); font-size: 0.9rem; }
+
+/* 悩みのページの二層構造（上の層：要約と今すぐの連絡先／下の層：掘り下げ） */
+.summary {
+  background: #fff; border: 2px solid var(--sky-300); border-radius: var(--radius);
+  padding: 18px 22px; margin: 1.2em 0 1.6em;
+}
+.summary > :last-child { margin-bottom: 0; }
+.summary h2 { margin-top: 0; }
+.summary ul { margin: 0.4em 0 0; padding-left: 1.3em; }
+.summary li { margin: 0.35em 0; }
+.layer-note {
+  margin: 2.4em 0 0; padding-top: 1em; border-top: 1px dashed var(--line);
+  color: var(--muted); font-size: 0.95rem;
+}
+.owner-note { border-left: 5px solid var(--line); padding: 10px 18px; background: #fafafa; }
+.owner-note .pending { color: var(--muted); margin: 0; }
+.related { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.related li a { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; background: #fff; }
+.related li a:hover { background: var(--sky-50); }
