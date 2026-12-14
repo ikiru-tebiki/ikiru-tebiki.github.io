@@ -16,6 +16,7 @@
     { id: "home", href: "/", label: "トップ" },
     { id: "help", href: "/help.html", label: "今すぐつらい人へ", urgent: true },
     { id: "nayami", href: "/nayami.html", label: "悩みの一覧" },
+    { id: "shikumi", href: "/shikumi.html", label: "悩みの仕組み" },
     { id: "senjin", href: "/ijin.html", label: "先人に学ぶ" },
     { id: "about", href: "/about.html", label: "このサイトについて" }
   ];
@@ -198,31 +199,49 @@
   }
 
   // ---------- 分野（トップページの入口と「悩みの一覧」） ----------
+  function catById(id) {
+    return (D.categories || []).filter(function (c) { return c.id === id; })[0];
+  }
+  function groupsList() {
+    // groups がなければ、分野を1つずつ区分として扱う
+    if (D.groups && D.groups.length) return D.groups;
+    return (D.categories || []).map(function (c) { return { id: c.id, label: c.label, note: c.note, cats: [c.id] }; });
+  }
   function renderFieldGrid(el) {
     if (!el) return;
     var all = articlesSorted();
-    el.innerHTML = '<ul class="field-grid">' + (D.categories || []).map(function (c) {
-      var n = all.filter(function (a) { return a.category === c.id; }).length;
-      return '<li><a href="/nayami.html#' + esc(c.id) + '"><span class="field-name">' + esc(c.label) + "</span>" +
-        esc(c.note || "") + '<span class="field-count">' + (n ? "ページ " + n + "件" : "準備中") + "</span></a></li>";
+    el.innerHTML = '<ul class="field-grid">' + groupsList().map(function (g) {
+      var n = all.filter(function (a) { return (g.cats || []).indexOf(a.category) >= 0; }).length;
+      return '<li><a href="/nayami.html#' + esc(g.id) + '"><span class="field-name">' + esc(g.label) + "</span>" +
+        esc(g.note || "") + '<span class="field-count">' + (g.cats || []).length + "分野・" +
+        (n ? "ページ " + n + "件" : "準備中") + "</span></a></li>";
     }).join("") + "</ul>";
   }
   function renderNayami(el) {
     if (!el) return;
     var all = articlesSorted();
-    var cats = D.categories || [];
-    var toc = '<nav aria-label="分野の目次"><ul class="toc">' + cats.map(function (c) {
-      return '<li><a href="#' + esc(c.id) + '">' + esc(c.label) + "</a></li>";
+    var groups = groupsList();
+    var toc = '<nav aria-label="区分の目次"><ul class="toc">' + groups.map(function (g) {
+      return '<li><a href="#' + esc(g.id) + '">' + esc(g.label) + "</a></li>";
     }).join("") + "</ul></nav>";
-    el.innerHTML = toc + cats.map(function (c) {
-      var list = all.filter(function (a) { return a.category === c.id; });
-      var planned = c.planned || [];
-      return '<section class="nayami-cat" aria-labelledby="cat-' + esc(c.id) + '">' +
-        '<h2 id="' + esc(c.id) + '"><span id="cat-' + esc(c.id) + '">' + esc(c.label) + "</span></h2>" +
-        (list.length ? '<ul class="card-list">' + list.map(articleCard).join("") + "</ul>" : "") +
-        (planned.length ? '<div class="planned"><p class="planned-title">準備中のテーマ</p><ul>' +
-          planned.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>" : "") +
-        "</section>";
+    el.innerHTML = toc + groups.map(function (g) {
+      var cats = (g.cats || []).map(catById).filter(Boolean);
+      var catToc = '<ul class="cat-index">' + cats.map(function (c) {
+        return '<li><a href="#' + esc(c.id) + '">' + esc(c.label) + "</a></li>";
+      }).join("") + "</ul>";
+      return '<section class="nayami-group" aria-labelledby="' + esc(g.id) + '">' +
+        '<h2 id="' + esc(g.id) + '">' + esc(g.label) + "</h2>" +
+        (g.note ? '<p class="group-note">' + esc(g.note) + "</p>" : "") + catToc +
+        cats.map(function (c) {
+          var list = all.filter(function (a) { return a.category === c.id; });
+          var planned = c.planned || [];
+          return '<section class="nayami-cat" aria-labelledby="cat-' + esc(c.id) + '">' +
+            '<h3 id="' + esc(c.id) + '"><span id="cat-' + esc(c.id) + '">' + esc(c.label) + "</span></h3>" +
+            (list.length ? '<ul class="card-list">' + list.map(articleCard).join("") + "</ul>" : "") +
+            (planned.length ? '<div class="planned"><p class="planned-title">準備中のテーマ</p><ul>' +
+              planned.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>" : "") +
+            "</section>";
+        }).join("") + "</section>";
     }).join("");
   }
 

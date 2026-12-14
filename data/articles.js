@@ -123,6 +123,34 @@ window.SITE_DATA.categories = [
   { id: "sonzairinri", label: "存在と倫理", note: "負担ではないか、産むこと、役に立たなければ",
     planned: ["生まれてきたこと自体が誰かへの負担ではないか", "子どもを産むことは正しいのか", "存在する価値を証明しなければならないという強迫", "役に立たなければ生きていてはいけない気がする"] }
 ];
+/*
+ * groups : 分野をまとめた大きな区分。「悩みの一覧」とトップページは、この区分ごとに分野を並べます。
+ *   id    : 区分のID（英小文字）。「悩みの一覧」の見出しの場所（#id）に使う
+ *   label : 区分の名前
+ *   note  : 区分の短い説明
+ *   cats  : この区分に入る分野のID（上の categories の id）。すべての分野を、どれか1つの区分に入れる
+ */
+window.SITE_DATA.groups = [
+  { id: "g-kokoro", label: "心と体", note: "気分や不安、眠り、依存、体の病気や障害、心の動き",
+    cats: ["kokoro", "karada", "omoi", "kokorougoki"] },
+  { id: "g-jibun", label: "自分のこと", note: "見た目、劣等感、比べてしまうこと、ネットとの付き合い",
+    cats: ["jiko", "net"] },
+  { id: "g-tsunagari", label: "人とのつながり", note: "人間関係、孤独、恋愛・結婚、家族、言いにくい感情",
+    cats: ["ningen", "renai", "kazoku", "kotoba", "doujou", "uso"] },
+  { id: "g-shigoto", label: "仕事・学校", note: "仕事のつらさ、失業、勉強、不登校、働くことの新しい不安",
+    cats: ["shigoto", "gakugyo", "atarashii"] },
+  { id: "g-kurashi", label: "お金・暮らし・社会の中の立場", note: "生活の苦しさ、借金、住まい、制度、格差や差別",
+    cats: ["kurashi", "dodai", "tachiba", "seido"] },
+  { id: "g-dekigoto", label: "人生の出来事と喪失", note: "大切なものを失う、命と死、節目、取り返しのつかない出来事",
+    cats: ["soushitsu", "inochi", "fushime", "torikaeshi", "katachi"] },
+  { id: "g-higai", label: "被害を受けている・危険がある", note: "DV・虐待、犯罪や詐欺、逃げられない状況",
+    cats: ["higai", "nigerarenai"] },
+  { id: "g-kagai", label: "傷つけた・傷つけてしまいそう", note: "加害を防ぐために。罪を犯したあと、加害者の家族、見て見ぬふり",
+    cats: ["kagai", "bouryoku", "seishoudou", "katan", "tsumi", "mokunin", "kazokuhigai", "misute"] },
+  { id: "g-toi", label: "生き方・存在・倫理の問い", note: "生きる意味、自由と責任、善悪、罪と赦し、世界の不条理",
+    cats: ["ikikata", "sonzai", "umare", "ryoushin", "oime", "aku", "tadashisa", "zenaku", "sekinin", "sentaku", "tasha", "yurushi", "seijitsu", "fujouri", "sonzairinri"] }
+];
+
 window.SITE_DATA.articles = [
   {
     id: "ochikomi",
