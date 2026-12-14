@@ -66,7 +66,7 @@ GitHub 上でファイルを開き、鉛筆アイコン（Edit）から直接編
 1. 既存のページ（例：`ochikomi.html`）をコピーして、新しいファイル名（英小文字とハイフン）で保存します。
 2. `<body data-page="nayami" data-article="ページのID">` の `data-article` を書き換えます。ページ上の分野名（`page-kicker`）は `/nayami.html#分野のID` にリンクします。分野のIDは `data/articles.js` の `categories` にあります（`kokoro`・`ningen`・`jiko`・`renai`・`shigoto`・`kurashi`・`kazoku`・`gakugyo`・`ikikata`・`higai`・`seido`・`net`・`atarashii`・`katachi`・`kagai`・`kazokuhigai`・`kotoba`・`doujou`・`umare`・`karada`・`kokorougoki`・`soushitsu`・`fushime`・`tachiba`・`sonzai`・`seishoudou`・`bouryoku`・`katan`・`tsumi`・`mokunin`・`uso`・`inochi`・`omoi`・`dodai`・`torikaeshi`・`nigerarenai`・`ryoushin`・`misute`・`oime`・`aku`・`tadashisa`・`zenaku`・`sekinin`・`sentaku`・`tasha`・`yurushi`・`seijitsu`・`fujouri`・`sonzairinri`）。
 3. `<head>` の `title`・`description`・`canonical`・`og:` の題名とURLを書き換えます。
-4. 本文は「編集方針」の「1つのページの構成」の順番で書きます（テーマ選びと構成は運営者の確認を待たずに進め、出来上がったものを運営者が後から見ます。「運営者より」が「（運営者執筆待ち）」のページは公開しません。下の「下書きの置き場所」を見てください）。最後に「出典」の一覧（`<ol class="sources">`）を置きます。
+4. 本文は「編集方針」の「1つのページの構成」の順番で書きます（テーマ選びと構成は運営者の確認を待たずに進め、出来上がったものを運営者が後から見ます。「運営者より」がまだ書かれていなくても公開できます）。最後に「出典」の一覧（`<ol class="sources">`）を置きます。
 5. `data/articles.js` の `articles` に1件を足します（`id` は `data-article` と同じにし、`category` に分野のIDを書く）。そのテーマが `categories` の `planned`（準備中のテーマ）にあれば、そこから消します。新しい分野を作ったときは、`groups` のどれか1つの `cats` にも入れます。`keywords` には、読む人が「自分の悩みを探す」に打ちそうな言葉を短く書きます（例：`"眠れ"`）。漢字とひらがなの両方を入れておくと見つかりやすくなります。ページに日付は出しません。
 6. `python3 tools/build_sitemap.py` を実行して `sitemap.xml` を作り直します。
 
@@ -111,7 +111,7 @@ GitHub 上でファイルを開き、鉛筆アイコン（Edit）から直接編
 ### 運営者より の欄
 
 - この欄の本文はClaude Codeが書かない。運営者が書いた文章をそのまま載せる。
-- 運営者の文章がまだない記事は、見出しだけ置いて本文の位置に「（運営者執筆待ち）」と書き、その記事は公開しない。
+- 運営者の文章がまだない記事は、見出しだけ置いて本文の位置に「（運営者執筆待ち）」と書く。運営者の文章がなくても公開してよい（2026年12月14日に運営者が「書かれるまで公開しない」決まりを撤廃）。
 - 運営者の文章の誤字や表記の揺れは指摘してよいが、内容や言い回しを勝手に書き換えない。
 - 記事のほかの部分で、運営者の考えを推測して書かない。
 
@@ -203,11 +203,7 @@ python3 -m http.server 8000
 
 ## 下書きの置き場所
 
-`main` に push すると、すぐに公開されます。そのため「運営者より」がまだ書かれていないページ（下書き）は `main` に入れません。
-
-- 下書きは `drafts` ブランチで書き、非公開のリポジトリ（リモート名 `drafts`）にだけ push します（`git push drafts drafts`）。
-- 運営者が「運営者より」を書いたページだけを `main` に取り込んで公開します。
-- 公開リポジトリ（`origin`）には `main` と `junbi` しか送れないようにし、`main` に執筆待ちのページが入っていたら送れないようにする pre-push フックを、各自の `.git/hooks/pre-push` に置いています（フックはリポジトリには含まれません）。2026年12月14日に運営者の判断で公開した `ochikomi.html`・`yoshi.html`・`fuan.html` だけは例外です。
+`main` に push すると、すぐに公開されます。公開前に運営者に見てもらいたい下書きは `drafts` ブランチで書き、非公開のリポジトリ（リモート名 `drafts`）に push できます（`git push drafts drafts`）。公開リポジトリ（`origin`）には `main` と `junbi` しか送れないようにする pre-push フックを、各自の `.git/hooks/pre-push` に置いています（フックはリポジトリには含まれません）。
 
 ## 検索エンジン・SNS向け
 

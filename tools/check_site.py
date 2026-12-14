@@ -68,7 +68,7 @@ for u in re.findall(r'url:\s*"/([^"]+)"', arts):
 
 drafts = sorted(os.path.basename(f) for f in pages if "（運営者執筆待ち）" in open(f, encoding="utf-8").read())
 if drafts:
-    print("公開前の注意：「運営者より」がまだ書かれていないページ（公開しない）:", ", ".join(drafts))
+    print("お知らせ：「運営者より」がまだ書かれていないページ:", ", ".join(drafts))
 print("確かめたページ:", len(pages), " ?v=:", ", ".join(sorted(versions)))
 if problems:
     print("\n## 問題")
