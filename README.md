@@ -1,7 +1,7 @@
 # 生きる悩みの手引き
 
 生きることがつらい人に向けて、悩みをやわらげる知識、今日からできること、頼れる窓口や制度をまとめた日本語の情報サイトです。
-悩みを「心と体の不調」「人間関係・孤独」「お金・暮らし」など19の分野に分けて、1つの悩みにつき1ページでまとめています。苦しみに向き合った先人や本を紹介する「先人に学ぶ」のページもあります。
+悩みを「心と体の不調」「人間関係・孤独」「お金・暮らし」など36の分野に分けて、1つの悩みにつき1ページでまとめています。苦しみに向き合った先人や本を紹介する「先人に学ぶ」のページもあります。
 
 公開URL（GitHub Pages）: https://ikiru-tebiki.github.io/
 
@@ -13,7 +13,7 @@
 | --- | --- | --- |
 | `index.html` | トップ（「今すぐつらい人へ」への入口、サイトの目的、自分の悩みを探す、分野への入口、先人に学ぶへの入口） | 「自分の悩みを探す」は `data/articles.js` から表示。ほかはHTMLを直接編集 |
 | `help.html` | 今すぐつらい人へ（命に関わる緊急時の連絡先と、電話・SNS・チャットの相談窓口の一覧） | `data/soudan.js` から表示。「いま休止している窓口」はHTMLを直接編集 |
-| `nayami.html` | 悩みの一覧（19の分野ごとに、悩みのページと「準備中」のテーマを並べる） | `data/articles.js` の `categories` と `articles` から表示 |
+| `nayami.html` | 悩みの一覧（36の分野ごとに、悩みのページと「準備中」のテーマを並べる） | `data/articles.js` の `categories` と `articles` から表示 |
 | `ochikomi.html` `fuan.html` `fumin.html` `izon.html` `shinitai.html` | 悩みのページ（心と体の不調） | 悩みのページの型に沿ってHTMLで書く |
 | `ijime.html` `kodoku.html` | 悩みのページ（人間関係・孤独） | 同上 |
 | `yoshi.html` | 悩みのページ（コンプレックス・自己評価） | 同上 |
@@ -62,7 +62,7 @@ GitHub 上でファイルを開き、鉛筆アイコン（Edit）から直接編
 ### 悩みのページを追加する
 
 1. 既存のページ（例：`ochikomi.html`）をコピーして、新しいファイル名（英小文字とハイフン）で保存します。
-2. `<body data-page="nayami" data-article="ページのID">` の `data-article` を書き換えます。ページ上の分野名（`page-kicker`）は `/nayami.html#分野のID` にリンクします。分野のIDは `data/articles.js` の `categories` にあります（`kokoro`・`ningen`・`jiko`・`renai`・`shigoto`・`kurashi`・`kazoku`・`gakugyo`・`ikikata`・`higai`・`seido`・`net`・`atarashii`・`katachi`・`kagai`・`kazokuhigai`・`kotoba`・`doujou`・`umare`）。
+2. `<body data-page="nayami" data-article="ページのID">` の `data-article` を書き換えます。ページ上の分野名（`page-kicker`）は `/nayami.html#分野のID` にリンクします。分野のIDは `data/articles.js` の `categories` にあります（`kokoro`・`ningen`・`jiko`・`renai`・`shigoto`・`kurashi`・`kazoku`・`gakugyo`・`ikikata`・`higai`・`seido`・`net`・`atarashii`・`katachi`・`kagai`・`kazokuhigai`・`kotoba`・`doujou`・`umare`・`karada`・`kokorougoki`・`soushitsu`・`fushime`・`tachiba`・`sonzai`・`seishoudou`・`bouryoku`・`katan`・`tsumi`・`mokunin`・`uso`・`inochi`・`omoi`・`dodai`・`torikaeshi`・`nigerarenai`）。
 3. `<head>` の `title`・`description`・`canonical`・`og:` の題名とURLを書き換えます。
 4. 本文は「編集方針」の「1つのページの構成」の順番で書きます。最後に「出典」の一覧（`<ol class="sources">`）を置きます。
 5. `data/articles.js` の `articles` に1件を足します（`id` は `data-article` と同じにし、`category` に分野のIDを書く）。そのテーマが `categories` の `planned`（準備中のテーマ）にあれば、そこから消します。`keywords` には、読む人が「自分の悩みを探す」に打ちそうな言葉を短く書きます（例：`"眠れ"`）。漢字とひらがなの両方を入れておくと見つかりやすくなります。ページに日付は出しません。
