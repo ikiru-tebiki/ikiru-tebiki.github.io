@@ -21,6 +21,7 @@
 | `sei.html` | 悩みのページ（恋愛・結婚・性） | 同上 |
 | `shitsugyo.html` `shigototsurai.html` `hikikomori.html` | 悩みのページ（仕事） | 同上 |
 | `seikatsu.html` `shakkin.html` `sumai.html` | 悩みのページ（お金・暮らし） | 同上 |
+| `seikatsuhogo.html` | 悩みのページ（生活の土台が崩れる） | 同上 |
 | `kaigo.html` `kosodate.html` | 悩みのページ（家族・ケア） | 同上 |
 | `futoko.html` | 悩みのページ（学業・将来） | 同上 |
 | `dv.html` `sagi.html` | 悩みのページ（被害・トラブル） | 同上 |
@@ -65,7 +66,7 @@ GitHub 上でファイルを開き、鉛筆アイコン（Edit）から直接編
 1. 既存のページ（例：`ochikomi.html`）をコピーして、新しいファイル名（英小文字とハイフン）で保存します。
 2. `<body data-page="nayami" data-article="ページのID">` の `data-article` を書き換えます。ページ上の分野名（`page-kicker`）は `/nayami.html#分野のID` にリンクします。分野のIDは `data/articles.js` の `categories` にあります（`kokoro`・`ningen`・`jiko`・`renai`・`shigoto`・`kurashi`・`kazoku`・`gakugyo`・`ikikata`・`higai`・`seido`・`net`・`atarashii`・`katachi`・`kagai`・`kazokuhigai`・`kotoba`・`doujou`・`umare`・`karada`・`kokorougoki`・`soushitsu`・`fushime`・`tachiba`・`sonzai`・`seishoudou`・`bouryoku`・`katan`・`tsumi`・`mokunin`・`uso`・`inochi`・`omoi`・`dodai`・`torikaeshi`・`nigerarenai`・`ryoushin`・`misute`・`oime`・`aku`・`tadashisa`・`zenaku`・`sekinin`・`sentaku`・`tasha`・`yurushi`・`seijitsu`・`fujouri`・`sonzairinri`）。
 3. `<head>` の `title`・`description`・`canonical`・`og:` の題名とURLを書き換えます。
-4. 本文は「編集方針」の「1つのページの構成」の順番で書きます（構成案と出典一覧を運営者が確認してから書きます。「運営者より」が「（運営者執筆待ち）」のページは公開しません）。最後に「出典」の一覧（`<ol class="sources">`）を置きます。
+4. 本文は「編集方針」の「1つのページの構成」の順番で書きます（テーマ選びと構成は運営者の確認を待たずに進め、出来上がったものを運営者が後から見ます。「運営者より」が「（運営者執筆待ち）」のページは公開しません。下の「下書きの置き場所」を見てください）。最後に「出典」の一覧（`<ol class="sources">`）を置きます。
 5. `data/articles.js` の `articles` に1件を足します（`id` は `data-article` と同じにし、`category` に分野のIDを書く）。そのテーマが `categories` の `planned`（準備中のテーマ）にあれば、そこから消します。新しい分野を作ったときは、`groups` のどれか1つの `cats` にも入れます。`keywords` には、読む人が「自分の悩みを探す」に打ちそうな言葉を短く書きます（例：`"眠れ"`）。漢字とひらがなの両方を入れておくと見つかりやすくなります。ページに日付は出しません。
 6. `python3 tools/build_sitemap.py` を実行して `sitemap.xml` を作り直します。
 
@@ -199,6 +200,14 @@ python3 -m http.server 8000
 
 **Settings → Pages** で、Source を「Deploy from a branch」、Branch を `main` / `/ (root)` にしています。
 `_config.yml` で `README.md`・`tools/` などを公開対象から外しています。
+
+## 下書きの置き場所
+
+`main` に push すると、すぐに公開されます。そのため「運営者より」がまだ書かれていないページ（下書き）は `main` に入れません。
+
+- 下書きは `drafts` ブランチで書き、非公開のリポジトリ（リモート名 `drafts`）にだけ push します（`git push drafts drafts`）。
+- 運営者が「運営者より」を書いたページだけを `main` に取り込んで公開します。
+- 公開リポジトリ（`origin`）には `main` と `junbi` しか送れないようにし、`main` に執筆待ちのページが入っていたら送れないようにする pre-push フックを、各自の `.git/hooks/pre-push` に置いています（フックはリポジトリには含まれません）。2026年12月14日に運営者の判断で公開した `ochikomi.html`・`yoshi.html`・`fuan.html` だけは例外です。
 
 ## 検索エンジン・SNS向け
 
