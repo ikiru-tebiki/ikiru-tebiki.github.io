@@ -1,4 +1,7 @@
+# 当面は検索エンジンに載せない設定です（各ページに noindex を付けています）。
+# 検索に載せるときは、各ページの <meta name="robots" content="noindex"> を消し、
+# 下の Sitemap の行の先頭の # を外してください。
 User-agent: *
 Allow: /
 
-Sitemap: https://ikiru-tebiki.github.io/sitemap.xml
+# Sitemap: https://ikiru-tebiki.github.io/sitemap.xml

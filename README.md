@@ -203,5 +203,6 @@ python3 -m http.server 8000
 ## 検索エンジン・SNS向け
 
 - `sitemap.xml`：全ページの URL と最終更新日。ページを追加したら `python3 tools/build_sitemap.py` を実行してください。
-- `robots.txt`：全ページ巡回可。sitemap.xml の場所を書いています。
+- `robots.txt`：全ページ巡回可。ただし当面は検索エンジンに載せないため、全ページ（404.html を除く）に `<meta name="robots" content="noindex">` を付け、Sitemap の行をコメントにしています。検索に載せるときは、全ページの noindex の行を消し、robots.txt の Sitemap の行を戻してください（404.html の noindex は残す）。
+- 新しいページを作るときも、検索に載せるまでは noindex の行を入れてください。
 - 各ページの `<head>` に canonical と OGP（共有時の画像 `assets/og.png`）があります。
