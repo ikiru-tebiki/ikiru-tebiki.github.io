@@ -1,6 +1,7 @@
 /*
  * 緊急時の連絡先と相談窓口の一覧（「今すぐつらい人へ」のページに表示）
  * ------------------------------------------------------------
+ *   key     : 窓口の目印（トップページの検索で番号を出す窓口だけに付ける。data/articles.js の finderHelp から呼び出す）
  *   group   : 表示する場所。
  *             "emergency"（命に関わる緊急時）・"tel"（電話）・"chat"（SNS・チャット）・"local"（住んでいる地域の窓口）
  *   name    : 窓口の名前（公式の表記のまま）
@@ -58,6 +59,7 @@ window.SITE_DATA.soudan = [
 
   // ---------- 電話で話す ----------
   {
+    key: "inochisos",
     group: "tel",
     name: "#いのちSOS",
     org: "特定非営利活動法人 自殺対策支援センターライフリンク",
@@ -75,9 +77,10 @@ window.SITE_DATA.soudan = [
       { label: "SNS相談「生きづらびっと」の受付休止について（ライフリンク、2026年11月30日）", url: "https://yorisoi-chat.jp/" },
       { label: "電話相談窓口｜まもろうよ こころ（厚生労働省）", url: "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/" }
     ],
-    checked: "2026-12-13"
+    checked: "2026-12-15"
   },
   {
+    key: "yorisoi",
     group: "tel",
     name: "よりそいホットライン",
     org: "一般社団法人 社会的包摂サポートセンター",
@@ -95,7 +98,29 @@ window.SITE_DATA.soudan = [
       { label: "よりそいホットライン（社会的包摂サポートセンター）", url: "https://www.since2011.net/yorisoi/" },
       { label: "電話相談窓口｜まもろうよ こころ（厚生労働省）", url: "https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/" }
     ],
-    checked: "2026-12-13"
+    checked: "2026-12-15"
+  },
+  {
+    key: "onestop",
+    group: "tel",
+    name: "性犯罪・性暴力被害者のためのワンストップ支援センター（#8891）",
+    org: "各都道府県のワンストップ支援センター（番号の案内：内閣府 男女共同参画局）",
+    target: "レイプ、痴漢、同意のない性的な行為など、性犯罪・性暴力の被害にあったとき。年齢や性別を問わず、誰でも",
+    tels: [
+      { number: "#8891", label: "最寄りのセンターにつながります・通話料無料" },
+      { number: "0120-8891-77", label: "NTTひかり電話から（無料）" }
+    ],
+    hours: "24時間365日",
+    notes: [
+      "医療、カウンセリング、法律相談などの専門機関と連携しています。",
+      "宮城県・埼玉県・高知県のNTTひかり電話からは番号がちがいます。一部のIP電話などからはつながりません。公式ページの一覧で、各地のセンターの番号を確かめられます。"
+    ],
+    url: "https://www.gender.go.jp/policy/no_violence/seibouryoku/consult.html",
+    sources: [
+      { label: "性犯罪・性暴力被害者のためのワンストップ支援センター（内閣府 男女共同参画局）", url: "https://www.gender.go.jp/policy/no_violence/seibouryoku/consult.html" },
+      { label: "ワンストップ支援センターのリーフレット（内閣府 男女共同参画局・厚生労働省）", url: "https://www.gender.go.jp/policy/no_violence/seibouryoku/pdf/leaflet_2024_01.pdf" }
+    ],
+    checked: "2026-12-15"
   },
   {
     group: "tel",
@@ -216,6 +241,21 @@ window.SITE_DATA.soudan = [
       { label: "SNS相談｜まもろうよ こころ（厚生労働省）", url: "https://www.mhlw.go.jp/mamorouyokokoro/soudan/sns/" }
     ],
     checked: "2026-12-13"
+  },
+  {
+    key: "curetime",
+    group: "chat",
+    name: "Cure time（キュアタイム）",
+    org: "内閣府（性暴力に関するSNS相談）",
+    target: "性暴力の悩みを、電話ではなく文字で相談したいとき。年齢・性別・セクシュアリティを問わず、誰でも",
+    hours: "毎日17時〜21時",
+    how: "チャット（匿名）、メール",
+    url: "https://curetime.jp/",
+    sources: [
+      { label: "Cure time（公式サイト）", url: "https://curetime.jp/" },
+      { label: "相談窓口（内閣府 男女共同参画局）", url: "https://www.gender.go.jp/policy/no_violence/avjk/consultation.html" }
+    ],
+    checked: "2026-12-15"
   },
   {
     group: "chat",

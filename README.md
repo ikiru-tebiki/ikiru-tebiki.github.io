@@ -51,6 +51,7 @@ GitHub 上でファイルを開き、鉛筆アイコン（Edit）から直接編
 | サイト名・短い説明 | `data/site.js` |
 | 悩みのページの一覧（題名・紹介文・探すときの言葉）と、「自分の悩みを探す」のボタン | `data/articles.js` |
 | 緊急時の連絡先・相談窓口 | `data/soudan.js` |
+| トップページの検索で、結果より上に相談窓口を出す言葉 | `data/articles.js` の `finderHelp`（番号は `data/soudan.js` から出る） |
 
 ### 相談窓口を追加・更新する
 

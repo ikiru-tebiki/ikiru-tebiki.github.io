@@ -149,6 +149,28 @@
       return keys.some(function (k) { return t.indexOf(k) !== -1; });
     });
   }
+  // 危機の言葉や、近いページがない言葉のときに、結果より上に出す相談窓口（言葉は data/articles.js、番号は data/soudan.js）
+  function finderHelp(q, none) {
+    var nq = norm(q);
+    if (!nq) return "";
+    var hit = (D.finderHelp || []).filter(function (h) {
+      return (h.words || []).some(function (w) { return nq.indexOf(norm(w)) !== -1; });
+    });
+    if (!hit.length && none) hit = (D.finderHelp || []).filter(function (h) { return h.whenNone; });
+    return hit.map(function (h) {
+      var items = (h.keys || []).map(function (k) {
+        return (D.soudan || []).filter(function (s) { return s.key === k; })[0];
+      }).filter(Boolean);
+      return '<div class="urgent finder-help"><p class="finder-help-title">' + esc(h.title) + "</p><p>" + esc(h.lead) + "</p>" +
+        '<ul class="help-tels">' + items.map(function (s) {
+          var t = (s.tels || [])[0];
+          return "<li><strong>" + esc(s.name) + "</strong>" +
+            (t ? telLink(t.number, t.label) : '<span class="help-link">' + ext(s.url, "公式ページを開く") + "</span>") +
+            '<span class="help-hours">' + (s.how && !t ? esc(s.how) + "。" : "") + "受付：" + esc(s.hours) + "</span></li>";
+        }).join("") + "</ul>" +
+        '<p><a class="urgent-button" href="/help.html">今すぐつらい人へ（ほかの電話・SNSの窓口）</a></p></div>';
+    }).join("");
+  }
   function renderFinder() {
     var box = $("finder-box"), out = $("new-articles");
     if (!box || !out) return;
@@ -160,18 +182,21 @@
         '<div class="finder-row"><input id="finder-q" class="finder-input" type="search" autocomplete="off" ' +
           'placeholder="例：眠れない" aria-describedby="finder-status">' +
           '<button type="button" class="finder-clear" id="finder-clear">消す</button></div>' +
+        '<div id="finder-help"></div>' +
         (words.length ? '<p class="finder-hint">よくある悩みから選ぶ：</p><ul class="chips">' + words.map(function (w) {
           return '<li><button type="button" class="chip" aria-pressed="false" data-word="' + esc(w) + '">' + esc(w) + "</button></li>";
         }).join("") + "</ul>" : "") +
         '<p id="finder-status" class="finder-status" role="status" aria-live="polite"></p>' +
       "</div>";
-    var input = $("finder-q"), status = $("finder-status");
+    var input = $("finder-q"), status = $("finder-status"), help = $("finder-help"), helpNow = "";
     function update() {
       var q = input.value;
       var hit = all.filter(function (a) { return matches(a, q); });
       Array.prototype.forEach.call(box.querySelectorAll(".chip"), function (b) {
         b.setAttribute("aria-pressed", String(norm(b.getAttribute("data-word")) === norm(q)));
       });
+      var h = finderHelp(q, !hit.length);
+      if (h !== helpNow) { help.innerHTML = h; helpNow = h; }
       if (!norm(q)) {
         status.textContent = "今ある悩みのページ（" + all.length + "件）";
       } else if (hit.length) {
@@ -179,12 +204,12 @@
       } else {
         status.textContent = "この言葉に近いページは、まだありません。";
       }
+      if (h) status.textContent = "相談できる窓口を、上に出しています。" + status.textContent;
       if (hit.length) {
         renderArticleList(out, hit);
       } else {
         out.innerHTML = '<div class="finder-none">' +
-          "<p>ほかの言い方でも探してみてください。下の「分野から探す」から選ぶこともできます。</p>" +
-          '<p>誰かに話を聞いてほしいときは、<a href="/help.html">今すぐつらい人へ</a>のページに、電話やSNSで相談できる窓口をまとめています。</p></div>';
+          "<p>ほかの言い方でも探してみてください。下の「分野から探す」から選ぶこともできます。</p></div>";
       }
     }
     input.addEventListener("input", update);

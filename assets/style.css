@@ -179,6 +179,16 @@ li::marker { color: var(--primary); }
   box-shadow: 0 2px 6px rgba(29, 107, 74, 0.25);
 }
 .urgent-button:hover { background: var(--urgent-dark); color: #fff; }
+/* 緑の枠の中に直接載せる電話番号（トップページの検索、悩みのページの上部） */
+.help-tels { list-style: none; padding: 0; margin: 0.4em 0 0.8em; }
+.help-tels li { margin: 0 0 10px; }
+.help-tels strong, .help-tels .help-hours { display: block; }
+.help-tels .tel { color: var(--urgent); margin-right: 10px; }
+.help-tels .tel:hover { color: var(--urgent-dark); }
+.help-tels .tel-label { display: inline-block; }
+.help-tels .help-link { display: inline-block; padding: 8px 0; font-weight: 700; }
+.finder-help { margin: 14px 0 4px; }
+.finder-help-title { margin: 0 0 0.3em; font-size: 1.2rem; font-weight: 700; color: var(--urgent); }
 
 /* カード（悩みごとのページの一覧・窓口一覧） */
 .card-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
