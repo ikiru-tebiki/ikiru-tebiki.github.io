@@ -435,3 +435,16 @@ th { background: var(--sky-50); }
 .chain-back { color: var(--muted); font-size: 0.95rem; }
 .differ dt { font-weight: 700; margin-top: 0.8em; }
 .differ dd { margin: 0.2em 0 0; padding-left: 12px; border-left: 3px solid var(--line); }
+
+.pain h4, .angle h4 { margin: 0 0 6px; font-size: 1.06rem; color: var(--primary-dark); }
+.fine-title { margin: 12px 0 4px; font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+.fine { list-style: none; padding: 0; margin: 0; }
+.fine li { padding: 7px 0; margin: 0; border-top: 1px dashed var(--line); }
+.fine strong { display: block; }
+.angle { padding: 4px 0 4px 16px; margin: 0 0 20px; border-left: 4px solid var(--sky-300); }
+.angle p { margin-bottom: 0; }
+.angle-k { display: block; font-size: 0.85rem; color: var(--muted); }
+.toi li { margin-bottom: 8px; }
+.itami-nav { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.95rem; }
+.itami-nav li { margin: 0; }
+.itami-nav a { display: inline-block; padding: 6px 0; }

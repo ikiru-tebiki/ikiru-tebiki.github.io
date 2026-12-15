@@ -44,8 +44,8 @@ for f in pages:
     if "data-article=" in t:
         if 'class="sources"' not in t:
             problems.append("%s: 出典の一覧がない" % name)
-        if 'id="itami"' not in t or t.count('class="pain"') < 4:
-            problems.append("%s: 「どこが、どう苦しいのか」の節がない（痛みは4つ以上に分ける）" % name)
+        if 'id="itami"' not in t or t.count('class="pain"') < 4 or t.count('class="angle"') != 6:
+            problems.append("%s: 「どこが、どう苦しいのか」の節がない（痛みは4つ以上、角度は6つ）" % name)
         refs = set(re.findall(r'href="#(ref-\d+)"', t))
         ids = set(re.findall(r'id="(ref-\d+)"', t))
         for r in sorted(refs - ids):

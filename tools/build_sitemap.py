@@ -6,7 +6,7 @@ import datetime, glob, os, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://ikiru-tebiki.github.io/"
 SKIP = {"404.html"}
-ORDER = ["index.html", "help.html", "nayami.html", "shikumi.html", "ijin.html", "shisou.html", "hon.html", "about.html"]
+ORDER = ["index.html", "help.html", "nayami.html", "dougu.html", "shikumi.html", "ijin.html", "shisou.html", "hon.html", "about.html"]
 
 
 def lastmod(path):
