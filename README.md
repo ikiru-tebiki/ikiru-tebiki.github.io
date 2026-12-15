@@ -13,7 +13,7 @@
 | --- | --- | --- |
 | `index.html` | トップ（「今すぐつらい人へ」への入口、サイトの目的、自分の悩みを探す、分野への入口、先人に学ぶへの入口） | 「自分の悩みを探す」は `data/articles.js` から表示。ほかはHTMLを直接編集 |
 | `help.html` | 今すぐつらい人へ（命に関わる緊急時の連絡先と、電話・SNS・チャットの相談窓口の一覧） | `data/soudan.js` から表示。「いま休止している窓口」はHTMLを直接編集 |
-| `nayami.html` | 悩みの一覧（9つの区分の中に49の分野を置き、悩みのページと「準備中」のテーマを並べる） | `data/articles.js` の `groups`・`categories`・`articles` から表示。トップページの「分野から探す」も `groups` から表示 |
+| `nayami.html` | 悩みの一覧（9つの区分の中に49の分野を置き、悩みのページと「準備中」のテーマを並べる） | `data/articles.js` の `groups`・`categories`・`articles` から表示。トップページの「カテゴリーから選ぶ」「カテゴリーの一覧」も `groups` から表示 |
 | `shikumi.html` | 悩みの仕組み（悩みを3つの問いと6つの層で整理する見取り図。各悩みのページの「悩みの仕組み」の節の土台） | HTMLを直接編集 |
 | `ochikomi.html` `fuan.html` `fumin.html` `izon.html` `shinitai.html` | 悩みのページ（心と体の不調） | 悩みのページの型に沿ってHTMLで書く |
 | `ijime.html` `kodoku.html` | 悩みのページ（人間関係・孤独） | 同上 |

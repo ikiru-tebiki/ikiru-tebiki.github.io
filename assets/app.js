@@ -183,18 +183,62 @@
           'placeholder="例：眠れない" aria-describedby="finder-status">' +
           '<button type="button" class="finder-clear" id="finder-clear">消す</button></div>' +
         '<div id="finder-help"></div>' +
-        (words.length ? '<p class="finder-hint">よくある悩みから選ぶ：</p><ul class="chips">' + words.map(function (w) {
+        (words.length ? '<h3 class="finder-pick" id="pick-word">よくある悩みから選ぶ</h3><ul class="chips" aria-labelledby="pick-word">' + words.map(function (w) {
           return '<li><button type="button" class="chip" aria-pressed="false" data-word="' + esc(w) + '">' + esc(w) + "</button></li>";
         }).join("") + "</ul>" : "") +
+        '<h3 class="finder-pick" id="pick-cat">カテゴリーから選ぶ</h3><ul class="chips" aria-labelledby="pick-cat">' + groupsList().map(function (g) {
+          return '<li><button type="button" class="chip chip-cat" aria-pressed="false" data-group="' + esc(g.id) + '">' + esc(g.label) + "</button></li>";
+        }).join("") + "</ul>" +
+        '<div id="finder-sub"></div>' +
         '<p id="finder-status" class="finder-status" role="status" aria-live="polite"></p>' +
       "</div>";
     var input = $("finder-q"), status = $("finder-status"), help = $("finder-help"), helpNow = "";
+    var sub = $("finder-sub"), group = null, cat = null; // 選んでいるカテゴリー（大きな区分と、その中の分野）
+    function press(sel, test) {
+      Array.prototype.forEach.call(box.querySelectorAll(sel), function (b) { b.setAttribute("aria-pressed", String(test(b))); });
+    }
+    // 選んだ結果が画面の外にあるときだけ、見えるところまで動かす
+    function showResult(el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight * 0.6) el.scrollIntoView({ block: "start" });
+    }
+    function drawSub() {
+      var cats = group ? (group.cats || []).map(catById).filter(Boolean) : [];
+      sub.innerHTML = cats.length > 1
+        ? '<div class="finder-sub"><p class="finder-hint" id="pick-sub">「' + esc(group.label) + '」の中から、さらに選ぶ</p>' +
+          '<ul class="chips" aria-labelledby="pick-sub"><li><button type="button" class="chip" aria-pressed="true" data-cat="">すべて</button></li>' +
+          cats.map(function (c) {
+            return '<li><button type="button" class="chip" aria-pressed="false" data-cat="' + esc(c.id) + '">' + esc(c.label) + "</button></li>";
+          }).join("") + "</ul></div>"
+        : "";
+    }
+    function updateCategory() {
+      var cats = cat ? [cat] : (group.cats || []).map(catById).filter(Boolean);
+      var ids = cats.map(function (c) { return c.id; });
+      var hit = all.filter(function (a) { return ids.indexOf(a.category) >= 0; });
+      var planned = cats.reduce(function (list, c) { return list.concat(c.planned || []); }, []);
+      press("[data-word]", function () { return false; });
+      press("[data-group]", function (b) { return b.getAttribute("data-group") === group.id; });
+      press("[data-cat]", function (b) { return b.getAttribute("data-cat") === (cat ? cat.id : ""); });
+      help.innerHTML = helpNow = "";
+      status.textContent = "「" + (cat || group).label + "」のページ" + (hit.length ? "が " + hit.length + " 件あります。" : "は、まだ準備中です。");
+      if (hit.length) renderArticleList(out, hit);
+      else out.innerHTML = '<p class="finder-none">ページができるまでの間も、つらいときは<a href="/help.html">相談できる窓口</a>を使ってください。</p>';
+      if (planned.length) {
+        out.innerHTML += '<details class="finder-planned"' + (!hit.length && cat ? " open" : "") + "><summary>これから作るテーマ（準備中・" + planned.length + "件）</summary><ul>" +
+          planned.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></details>";
+      }
+    }
+    function leaveCategory() {
+      group = cat = null;
+      sub.innerHTML = "";
+      press("[data-group]", function () { return false; });
+    }
     function update() {
       var q = input.value;
+      leaveCategory();
       var hit = all.filter(function (a) { return matches(a, q); });
-      Array.prototype.forEach.call(box.querySelectorAll(".chip"), function (b) {
-        b.setAttribute("aria-pressed", String(norm(b.getAttribute("data-word")) === norm(q)));
-      });
+      press("[data-word]", function (b) { return norm(b.getAttribute("data-word")) === norm(q); });
       var h = finderHelp(q, !hit.length);
       if (h !== helpNow) { help.innerHTML = h; helpNow = h; }
       if (!norm(q)) {
@@ -209,7 +253,7 @@
         renderArticleList(out, hit);
       } else {
         out.innerHTML = '<div class="finder-none">' +
-          "<p>ほかの言い方でも探してみてください。下の「分野から探す」から選ぶこともできます。</p></div>";
+          "<p>ほかの言い方でも探してみてください。上の「カテゴリーから選ぶ」から選ぶこともできます。</p></div>";
       }
     }
     input.addEventListener("input", update);
@@ -217,8 +261,24 @@
     box.addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest(".chip") : null;
       if (!b) return;
-      input.value = b.getAttribute("data-word");
-      update();
+      if (b.hasAttribute("data-word")) {
+        input.value = b.getAttribute("data-word");
+        update();
+      } else if (b.hasAttribute("data-group")) {
+        var id = b.getAttribute("data-group");
+        input.value = "";
+        if (group && group.id === id) { update(); return; } // もう一度押したら、選ぶ前に戻す
+        group = groupsList().filter(function (g) { return g.id === id; })[0];
+        cat = null;
+        drawSub();
+        updateCategory();
+        showResult(sub.firstChild ? sub : status); // まず、中の分野を選べるところを見せる
+        return;
+      } else {
+        cat = catById(b.getAttribute("data-cat")) || null;
+        updateCategory();
+      }
+      showResult(helpNow ? help : status);
     });
     update();
   }
