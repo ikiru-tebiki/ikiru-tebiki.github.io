@@ -5,6 +5,7 @@
 # - 全ページが app.js を読み込んでいるか（ヘッダー・フッター〔注意書きと「今すぐつらい人へ」への入口〕は app.js が差し込みます）
 # - app.js のフッターに、注意書きと /help.html への入口があるか
 # - 悩みごとのページ（data-article のあるページ）に「出典」の一覧があり、本文の ※番号 がすべて出典の一覧にあるか
+# - 悩みごとのページに「どこが、どう苦しいのか」の節があり、痛みを4つ以上に分けているか
 # - data/articles.js に書いたページが実在するか
 # 問題があれば一覧を表示して終了コード1で終わります。
 import glob, os, re, sys
@@ -43,6 +44,8 @@ for f in pages:
     if "data-article=" in t:
         if 'class="sources"' not in t:
             problems.append("%s: 出典の一覧がない" % name)
+        if 'id="itami"' not in t or t.count('class="pain"') < 4:
+            problems.append("%s: 「どこが、どう苦しいのか」の節がない（痛みは4つ以上に分ける）" % name)
         refs = set(re.findall(r'href="#(ref-\d+)"', t))
         ids = set(re.findall(r'id="(ref-\d+)"', t))
         for r in sorted(refs - ids):
