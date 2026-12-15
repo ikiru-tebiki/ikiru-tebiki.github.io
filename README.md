@@ -22,6 +22,7 @@
 | `shitsugyo.html` `shigototsurai.html` `hikikomori.html` | 悩みのページ（仕事） | 同上 |
 | `seikatsu.html` `shakkin.html` `sumai.html` | 悩みのページ（お金・暮らし） | 同上 |
 | `seikatsuhogo.html` | 悩みのページ（生活の土台が崩れる） | 同上 |
+| `kokuchi.html` | 悩みのページ（体と健康） | 同上 |
 | `kaigo.html` `kosodate.html` | 悩みのページ（家族・ケア） | 同上 |
 | `futoko.html` | 悩みのページ（学業・将来） | 同上 |
 | `dv.html` `sagi.html` | 悩みのページ（被害・トラブル） | 同上 |
