@@ -24,7 +24,7 @@
 | `seikatsu.html` `shakkin.html` `sumai.html` | 悩みのページ（お金・暮らし） | 同上 |
 | `seikatsuhogo.html` | 悩みのページ（生活の土台が崩れる） | 同上 |
 | `kokuchi.html` | 悩みのページ（体と健康） | 同上 |
-| `shibetsu.html` `jishiizoku.html` | 悩みのページ（喪失） | 同上 |
+| `shibetsu.html` `jishiizoku.html` `petloss.html` | 悩みのページ（喪失） | 同上 |
 | `youngcarer.html` | 悩みのページ（新しく制度で取り上げられた悩み） | 同上 |
 | `trauma.html` | 悩みのページ（心の動き） | 同上 |
 | `wakare.html` | 悩みのページ（恋愛・結婚・性） | 同上 |
