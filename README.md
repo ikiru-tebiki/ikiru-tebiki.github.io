@@ -25,6 +25,7 @@
 | `seikatsuhogo.html` | 悩みのページ（生活の土台が崩れる） | 同上 |
 | `kokuchi.html` | 悩みのページ（体と健康） | 同上 |
 | `shibetsu.html` `jishiizoku.html` | 悩みのページ（喪失） | 同上 |
+| `youngcarer.html` | 悩みのページ（新しく制度で取り上げられた悩み） | 同上 |
 | `kaigo.html` `oya.html` `kosodate.html` | 悩みのページ（家族・ケア） | 同上 |
 | `futoko.html` | 悩みのページ（学業・将来） | 同上 |
 | `dv.html` `sagi.html` | 悩みのページ（被害・トラブル） | 同上 |
