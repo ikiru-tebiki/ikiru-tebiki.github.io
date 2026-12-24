@@ -26,7 +26,7 @@
 | `kokuchi.html` | 悩みのページ（体と健康） | 同上 |
 | `shibetsu.html` `jishiizoku.html` `petloss.html` | 悩みのページ（喪失） | 同上 |
 | `youngcarer.html` | 悩みのページ（新しく制度で取り上げられた悩み） | 同上 |
-| `trauma.html` `kanpeki.html` `hibou.html` `nisei.html` `hitorioya.html` `od.html` `kuraberu.html` `yurusenai.html` `kasuhara.html` `ikari.html` `hiseiki.html` `chunen.html` `aishigoto.html` `kyomu.html` `sakinobashi.html` `shukatsu.html` `teinengo.html` `sudachi.html` `dokushin.html` | 悩みのページ（心の動き） | 同上 |
+| `trauma.html` `kanpeki.html` `hibou.html` `nisei.html` `hitorioya.html` `od.html` `kuraberu.html` `yurusenai.html` `kasuhara.html` `ikari.html` `hiseiki.html` `chunen.html` `aishigoto.html` `kyomu.html` `sakinobashi.html` `shukatsu.html` `teinengo.html` `sudachi.html` `dokushin.html` `kodomonashi.html` | 悩みのページ（心の動き） | 同上 |
 | `wakare.html` | 悩みのページ（恋愛・結婚・性） | 同上 |
 | `kaigo.html` `oya.html` `kosodate.html` | 悩みのページ（家族・ケア） | 同上 |
 | `futoko.html` | 悩みのページ（学業・将来） | 同上 |
