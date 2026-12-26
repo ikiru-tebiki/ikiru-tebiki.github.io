@@ -66,6 +66,21 @@ main:focus { outline: none; }
 }
 .skip-link:focus { top: 12px; color: #fff; }
 
+/* ---------- 読み込み中の場所取り ----------
+ * ヘッダーと窓口の一覧は app.js があとから差し込みます。差し込まれた瞬間に本文が下へ動くと、
+ * 読んでいた場所を見失ったり、違うところを押したりするので、先に同じ高さを空けておきます。
+ * 高さはヘッダーの折り返しで変わります。メニューの項目やサイト名の長さを変えたら、測り直してください。
+ * JavaScript が使えないときは場所を空けません。 */
+@media not (scripting: none) {
+  body:not(:has(> .site-header))::before { content: ""; display: block; height: 331px; }
+  #soudan-emergency:empty, #soudan-tel:empty, #soudan-chat:empty, #soudan-local:empty { min-height: 100vh; }
+  @media (min-width: 306px) { body:not(:has(> .site-header))::before { height: 308px; } }
+  @media (min-width: 336px) { body:not(:has(> .site-header))::before { height: 286px; } }
+  @media (min-width: 481px) { body:not(:has(> .site-header))::before { height: 235px; } }
+  @media (min-width: 641px) { body:not(:has(> .site-header))::before { height: 173px; } }
+  @media (min-width: 921px) { body:not(:has(> .site-header))::before { height: 131px; } }
+}
+
 /* ---------- ヘッダー ---------- */
 .site-header { background: #fff; border-bottom: 1px solid var(--line); }
 .site-header::before {  /* いちばん上の細い空色の帯 */
